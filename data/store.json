@@ -1,0 +1,17 @@
+{
+  "invitation": {
+    "headerLabel": "Xin Mời Bạn",
+    "eventTitle": "Ăn Tối Kỹ Niệm",
+    "inviterName": "Nguyễn Thành Bảo Khang",
+    "invitationMessage": "Sự hiện diện của quý vị là niềm vinh hạnh lớn lao, góp phần làm nên buổi tối ấm áp, đong đầy kỷ niệm và tiếng cười bên những người thân thương.",
+    "eventDate": "2026-12-20",
+    "eventTime": "18:30",
+    "venueName": "Nhà ăn",
+    "venueAddress": "05 Ngô Thị Sỹ, Ngũ Hành Sơn, Đà Nẵng",
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=28+Xuan+Thuy+Thao+Dien+Ho+Chi+Minh",
+    "monogram": "BK",
+    "shortNote": "Đón khách từ 18:00 · Trang phục khuyến khích: Tông Kem, Be hoặc Xanh Olive",
+    "updatedAt": "2026-11-27T18:53:43.784Z"
+  },
+  "rsvps": []
+}

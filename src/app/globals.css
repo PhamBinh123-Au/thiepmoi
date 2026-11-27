@@ -1,26 +1,108 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-ivory: #F5F1E9;
+  --bg-ivory-deep: #EAE2D3;
+  --olive-envelope: #555F38;
+  --olive-envelope-light: #657046;
+  --olive-envelope-dark: #454E2C;
+  --olive-deep: #485130;
+  --olive-sage: #8A9475;
+  --burgundy: #611724;
+  --burgundy-light: #7D2233;
+  --burgundy-shadow: #310810;
+  --cream-card: #F3EDE3;
+  --champagne: #C9B282;
+  --champagne-soft: #DFCFA8;
+  --ink-dark: #23281B;
+  --ink-muted: #5A594F;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--bg-ivory);
+  --color-olive-envelope: var(--olive-envelope);
+  --color-olive-deep: var(--olive-deep);
+  --color-olive-sage: var(--olive-sage);
+  --color-burgundy: var(--burgundy);
+  --color-burgundy-light: var(--burgundy-light);
+  --color-burgundy-shadow: var(--burgundy-shadow);
+  --color-cream: var(--cream-card);
+  --color-champagne: var(--champagne);
+  --color-ink: var(--ink-dark);
+  --font-serif: var(--font-serif-editorial), "Cormorant Garamond", Georgia, serif;
+  --font-script: var(--font-script-calligraphy), "Pinyon Script", cursive;
+  --font-sans: var(--font-sans-clean), "Be Vietnam Pro", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ivory);
+  color: var(--ink-dark);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-ivory);
+  color: var(--ink-dark);
+  font-family: var(--font-sans-clean), "Be Vietnam Pro", system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial), "Cormorant Garamond", Georgia, serif;
+}
+
+.font-calligraphy {
+  font-family: var(--font-script-calligraphy), "Pinyon Script", "Cormorant Garamond", cursive;
+}
+
+.font-ui {
+  font-family: var(--font-sans-clean), "Be Vietnam Pro", system-ui, sans-serif;
+}
+
+/* Tactile stationery flat-lay shadows */
+.paper-shadow-lg {
+  box-shadow:
+    0 28px 54px -18px rgba(30, 34, 21, 0.36),
+    0 10px 22px -8px rgba(30, 34, 21, 0.22),
+    0 2px 5px rgba(30, 34, 21, 0.14);
+}
+
+.paper-shadow-card {
+  box-shadow:
+    0 24px 48px -16px rgba(30, 34, 21, 0.26),
+    0 8px 18px -6px rgba(30, 34, 21, 0.16),
+    0 1px 3px rgba(30, 34, 21, 0.08);
+}
+
+.polaroid-shadow {
+  box-shadow:
+    0 18px 34px -12px rgba(25, 28, 18, 0.34),
+    0 6px 14px -4px rgba(25, 28, 18, 0.18);
+}
+
+.letterpress-inset {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0 rgba(35, 40, 27, 0.06);
+}
+
+.perspective-envelope {
+  perspective: 1300px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
