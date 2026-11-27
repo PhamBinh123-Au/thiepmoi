@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { invitationStore } from "@/lib/store";
+import { getStorageStatus, invitationStore } from "@/lib/store";
 
 export const metadata: Metadata = {
   title: "Quản Trị Thiệp Mời | /admin",
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 
 async function AdminLoader() {
   await connection();
+  const storageStatus = getStorageStatus();
   const authenticated = await isAdminAuthenticated();
   if (!authenticated) {
     return (
@@ -22,6 +23,7 @@ async function AdminLoader() {
         initialAuthenticated={false}
         initialInvitation={null}
         initialRsvps={[]}
+        initialStoragePersistent={storageStatus.persistent}
       />
     );
   }
@@ -36,6 +38,7 @@ async function AdminLoader() {
       initialAuthenticated={true}
       initialInvitation={invitation}
       initialRsvps={rsvps}
+      initialStoragePersistent={storageStatus.persistent}
     />
   );
 }

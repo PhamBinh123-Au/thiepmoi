@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  AlertTriangle,
   Check,
   Copy,
   Download,
@@ -26,6 +27,7 @@ interface AdminDashboardProps {
   initialAuthenticated: boolean;
   initialInvitation: InvitationData | null;
   initialRsvps: RsvpEntry[];
+  initialStoragePersistent?: boolean;
 }
 
 type FilterMode = "all" | RsvpChoice;
@@ -39,6 +41,7 @@ export function AdminDashboard({
   initialAuthenticated,
   initialInvitation,
   initialRsvps,
+  initialStoragePersistent = true,
 }: AdminDashboardProps) {
   const isMounted = useIsMounted();
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
@@ -323,6 +326,29 @@ export function AdminDashboard({
           </div>
         </div>
       </header>
+
+      {!initialStoragePersistent ? (
+        <div className="mx-auto mt-5 max-w-6xl px-4 sm:px-6">
+          <div
+            role="status"
+            className="flex items-start gap-2.5 rounded-xl border border-[#5E1B28]/35 bg-[#5E1B28]/8 px-4 py-3 text-xs text-[#5E1B28]"
+          >
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            <p className="leading-relaxed">
+              <strong>Lưu ý khi chạy trên Vercel:</strong> Hiện chưa gắn cơ sở
+              dữ liệu đám mây nên phản hồi RSVP đang lưu tạm trên{" "}
+              <code className="font-mono">/tmp</code> và có thể bị xóa hoặc
+              không đồng bộ giữa các phiên serverless. Hãy vào{" "}
+              <strong>Vercel Dashboard → Storage → Upstash Redis</strong> (miễn
+              phí), kết nối vào dự án (biến{" "}
+              <code className="font-mono">UPSTASH_REDIS_REST_URL</code> &amp;{" "}
+              <code className="font-mono">UPSTASH_REDIS_REST_TOKEN</code> hoặc{" "}
+              <code className="font-mono">KV_REST_API_*</code>) rồi{" "}
+              <strong>Redeploy</strong> để lưu vĩnh viễn.
+            </p>
+          </div>
+        </div>
+      ) : null}
 
       <main className="mx-auto grid max-w-6xl grid-cols-1 gap-7 px-4 py-7 sm:px-6 lg:grid-cols-12">
         {/* SECTION 1: Invitation Editor + Guest Link Generator */}

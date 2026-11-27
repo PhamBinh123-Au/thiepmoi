@@ -32,8 +32,17 @@ export async function PUT(request: Request) {
     );
   }
 
+  let body: Record<string, unknown>;
   try {
-    const body = (await request.json()) as Record<string, unknown>;
+    body = (await request.json()) as Record<string, unknown>;
+  } catch {
+    return NextResponse.json(
+      { error: "Dữ liệu cập nhật không hợp lệ." },
+      { status: 400 }
+    );
+  }
+
+  try {
     const patch: InvitationUpdateInput = {};
 
     const stringFields = [
@@ -77,10 +86,11 @@ export async function PUT(request: Request) {
         },
       }
     );
-  } catch {
+  } catch (error) {
+    console.error("PUT /api/invitation failed:", error);
     return NextResponse.json(
-      { error: "Dữ liệu cập nhật không hợp lệ." },
-      { status: 400 }
+      { error: "Không thể lưu dữ liệu thiệp mời, vui lòng thử lại." },
+      { status: 500 }
     );
   }
 }

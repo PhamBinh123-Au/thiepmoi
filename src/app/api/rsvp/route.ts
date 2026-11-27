@@ -41,20 +41,32 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  let body: {
+    guestName?: unknown;
+    choice?: unknown;
+    note?: unknown;
+  };
   try {
-    const body = (await request.json()) as {
+    body = (await request.json()) as {
       guestName?: unknown;
       choice?: unknown;
       note?: unknown;
     };
+  } catch {
+    return NextResponse.json(
+      { error: "Dữ liệu hồi đáp không hợp lệ." },
+      { status: 400 }
+    );
+  }
 
-    if (body.choice !== "Tôi đồng ý" && body.choice !== "Suy nghĩ") {
-      return NextResponse.json(
-        { error: "Vui lòng chọn 'Tôi đồng ý' hoặc 'Suy nghĩ'." },
-        { status: 400 }
-      );
-    }
+  if (body.choice !== "Tôi đồng ý" && body.choice !== "Suy nghĩ") {
+    return NextResponse.json(
+      { error: "Vui lòng chọn 'Tôi đồng ý' hoặc 'Suy nghĩ'." },
+      { status: 400 }
+    );
+  }
 
+  try {
     const choice: RsvpChoice = body.choice;
     const entry = await invitationStore.createRsvp({
       guestName: typeof body.guestName === "string" ? body.guestName : "",
@@ -71,10 +83,11 @@ export async function POST(request: Request) {
         },
       }
     );
-  } catch {
+  } catch (error) {
+    console.error("POST /api/rsvp failed:", error);
     return NextResponse.json(
       { error: "Không thể ghi nhận hồi đáp, vui lòng thử lại." },
-      { status: 400 }
+      { status: 500 }
     );
   }
 }
@@ -117,10 +130,11 @@ export async function DELETE(request: Request) {
     }
 
     return NextResponse.json({ deleted: true, id });
-  } catch {
+  } catch (error) {
+    console.error("DELETE /api/rsvp failed:", error);
     return NextResponse.json(
       { error: "Không thể xóa phản hồi." },
-      { status: 400 }
+      { status: 500 }
     );
   }
 }
